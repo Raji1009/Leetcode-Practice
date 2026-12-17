@@ -1,11 +1,13 @@
 class Solution {
     public String removeOccurrences(String s, String part) {
-        int index=s.indexOf(part);
-        if(index==-1){
-            return s;
+        StringBuilder st=new StringBuilder();
+        int m=part.length();
+        for(char c : s.toCharArray()){
+            st.append(c);
+            while(st.length()>=m && st.substring(st.length()-m).equals(part)){
+                st.delete(st.length()-m,st.length());
+            }
         }
-        String left=s.substring(0,index);
-        String right=s.substring(index+part.length());
-        return removeOccurrences(left+right,part);
+        return st.toString();
     }
 }
